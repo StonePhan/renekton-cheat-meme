@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hold F to decide your fate</title>
+</head>
+
+<body>
+    <h1>Someone caught using Renekton Hand of Justice build</h1>
+    <h3>Hover your mouse to button to decide their fate</h3>
+
+    <button id="ban_now" type="button"
+        onclick="window.location.href = 'perma_ban.html'">
+        Ban now
+    </button>
+
+    <button id="ban_later" type="button"
+        onclick="window.location.href = 'top8.html'">
+        Ban later
+    </button>
+
+    <img id="waiting_their_fate"
+         src="noob.png"
+         data-hover="noob2.png"
+         alt="top8">
+
+    <script>
+        const img = document.getElementById("waiting_their_fate");
+        const originalSrc = img.src;
+        const hoverSrc = img.dataset.hover;
+        const buttons = document.getElementsByTagName("button");
+        let isHovering = false;
+
+
+        for (const btn of buttons) {
+            btn.addEventListener("mouseenter", () => {
+               if (!isHovering) {
+                    img.src = hoverSrc;
+                    isHovering = true;
+                }
+            });
+
+            // btn.addEventListener("mouseleave", () => {
+            //     if (isHovering) {
+            //         img.src = originalSrc;
+            //         isHovering = false;
+            //     }
+            // });
+        }
+    </script>
+</body>
